@@ -4,7 +4,7 @@
 name: ublue-os
 description: This is my personal OS image.
 
-base-image: quay.io/fedora/fedora-bootc
+base-image: quay.io/fedora-ostree-desktops/base-atomic
 image-version: "45"
 
 modules:
@@ -63,35 +63,24 @@ modules:
         - unrar
         - 7zip
 
-  # User-scoped Flatpak applications
+  # System-wide Flatpak applications
   - type: default-flatpaks
     configurations:
       # Flathub
-      - scope: user
+      - scope: system
         install:
-          # GNOME
           - com.mattjakeman.ExtensionManager
-
-          # Development
           - dev.zed.Zed
           - com.usebruno.Bruno
-
-          # Communication
           - org.telegram.desktop
           - com.discordapp.Discord
-
-          # Multimedia
           - com.stremio.Stremio
-
-          # VPN
           - com.protonvpn.www
-
-          # Download managers
           - io.github.giantpinkrobots.varia
           - org.qbittorrent.qBittorrent
 
       # TablePro
-      - scope: user
+      - scope: system
         repo:
           url: https://flatpak.tablepro.app/repo/tablepro.flatpakrepo
           name: tablepro
@@ -100,7 +89,7 @@ modules:
           - app.tablepro.TablePro
 
       # FlatPark
-      - scope: user
+      - scope: system
         repo:
           url: https://dl.flatpark.org/flatpark.flatpakrepo
           name: flatpark

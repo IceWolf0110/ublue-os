@@ -17,6 +17,14 @@ modules:
   - type: dnf
     repos:
       nonfree: rpmfusion
+
+    # Remove conflicting Fedora packages first
+    remove:
+      auto-remove: false
+      packages:
+        - ffmpeg-free
+
+    # Install packages
     install:
       packages:
         # Multimedia

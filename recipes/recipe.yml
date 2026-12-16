@@ -63,11 +63,11 @@ modules:
         - unrar
         - 7zip
 
-  # System-wide Flatpak applications
+  # User-scoped Flatpak applications
   - type: default-flatpaks
     configurations:
       # Flathub
-      - scope: system
+      - scope: user
         install:
           - com.mattjakeman.ExtensionManager
           - dev.zed.Zed
@@ -80,7 +80,7 @@ modules:
           - org.qbittorrent.qBittorrent
 
       # TablePro
-      - scope: system
+      - scope: user
         repo:
           url: https://flatpak.tablepro.app/repo/tablepro.flatpakrepo
           name: tablepro
@@ -89,7 +89,7 @@ modules:
           - app.tablepro.TablePro
 
       # FlatPark
-      - scope: system
+      - scope: user
         repo:
           url: https://dl.flatpark.org/flatpark.flatpakrepo
           name: flatpark

@@ -13,58 +13,55 @@ modules:
       - source: system
         destination: /
 
-  # RPM Fusion Free and Nonfree
-  - type: rpm-ostree
+  # RPM Fusion + system packages (DNF5)
+  - type: dnf
+    repos:
+      nonfree: rpmfusion
     install:
-      - https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-45.noarch.rpm
-      - https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-45.noarch.rpm
+      packages:
+        # Multimedia
+        - ffmpeg
+        - fastfetch
 
-  # System packages
-  - type: rpm-ostree
-    install:
-      # Multimedia
-      - ffmpeg
-      - fastfetch
+        # Audio
+        - pipewire-pulseaudio
+        - pipewire-jack-audio-connection-kit
 
-      # Audio
-      - pipewire-pulseaudio
-      - pipewire-jack-audio-connection-kit
+        # Network
+        - network-manager-applet
+        - NetworkManager-wifi
 
-      # Network
-      - network-manager-applet
-      - NetworkManager-wifi
+        # Input method
+        - fcitx5
+        - fcitx5-unikey
+        - fcitx5-configtool
+        - fcitx5-gtk
+        - fcitx5-qt
+        - fcitx5-autostart
 
-      # Input method
-      - fcitx5
-      - fcitx5-unikey
-      - fcitx5-configtool
-      - fcitx5-gtk
-      - fcitx5-qt
-      - fcitx5-autostart
+        # Power management
+        - power-profiles-daemon
 
-      # Power management
-      - power-profiles-daemon
+        # GNOME desktop
+        - gnome-shell
+        - gnome-tweaks
+        - file-roller
+        - nautilus
+        - gnome-software
+        - gnome-control-center
+        - gnome-system-monitor
+        - gnome-text-editor
+        - ptyxis
 
-      # GNOME desktop
-      - gnome-shell
-      - gnome-tweaks
-      - file-roller
-      - nautilus
-      - gnome-software
-      - gnome-control-center
-      - gnome-system-monitor
-      - gnome-text-editor
-      - ptyxis
+        # Applications
+        - firefox
+        - flatpak
 
-      # Applications
-      - firefox
-      - flatpak
-
-      # Archive utilities
-      - unzip
-      - tar
-      - unrar
-      - 7zip
+        # Archive utilities
+        - unzip
+        - tar
+        - unrar
+        - 7zip
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

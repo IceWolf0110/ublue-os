@@ -18,14 +18,9 @@ modules:
     repos:
       nonfree: rpmfusion
 
-    # Remove conflicting Fedora packages first
-    remove:
-      auto-remove: true
-      packages:
-        - ffmpeg-free
-
     # Install packages
     install:
+      allow-erasing: true
       packages:
         # Multimedia
         - ffmpeg

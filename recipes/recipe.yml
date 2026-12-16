@@ -20,7 +20,7 @@ modules:
 
     # Remove conflicting Fedora packages first
     remove:
-      auto-remove: false
+      auto-remove: true
       packages:
         - ffmpeg-free
 

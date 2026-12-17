@@ -13,12 +13,18 @@ modules:
       - source: system
         destination: /
 
-  # RPM Fusion + system packages (DNF5)
+  # Update Fedora Atomic base packages first
+  - type: script
+    snippets:
+      - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
+
+  # RPM Fusion + additional system packages
   - type: dnf
     repos:
       nonfree: rpmfusion
     install:
       allow-erasing: true
+      install-weak-deps: false
       packages:
         # Multimedia
         - ffmpeg
@@ -64,11 +70,6 @@ modules:
         - tar
         - unrar
         - 7zip
-
-  # Upgrade all installed RPM packages
-  - type: script
-    snippets:
-      - dnf5 upgrade --refresh --assumeyes
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

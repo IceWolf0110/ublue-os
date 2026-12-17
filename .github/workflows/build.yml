@@ -3,7 +3,6 @@ on:
   schedule:
     - cron:
         "*/30 * * * *" # build every 30 minutes
-        # (20 minutes after last ublue images start building)
   push:
     paths-ignore: # don't rebuild if only documentation has changed
       - "**.md"

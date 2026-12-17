@@ -57,6 +57,7 @@ modules:
         # Applications
         - firefox
         - flatpak
+        - xdg-terminal-exec
 
         # Archive utilities
         - unzip

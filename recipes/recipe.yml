@@ -108,13 +108,4 @@ modules:
         install:
           - app.tablepro.TablePro
 
-      # FlatPark
-      - scope: user
-        repo:
-          url: https://dl.flatpark.org/flatpark.flatpakrepo
-          name: flatpark
-          title: FlatPark
-        install:
-          - gg.hydralauncher.Hydra
-
   - type: signing

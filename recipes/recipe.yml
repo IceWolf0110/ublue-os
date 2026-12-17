@@ -64,6 +64,11 @@ modules:
         - unrar
         - 7zip
 
+  # Upgrade all installed RPM packages
+  - type: script
+    snippets:
+      - dnf5 upgrade --refresh --assumeyes
+
   # User-scoped Flatpak applications
   - type: default-flatpaks
     configurations:

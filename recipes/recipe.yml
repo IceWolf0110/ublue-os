@@ -17,8 +17,6 @@ modules:
   - type: dnf
     repos:
       nonfree: rpmfusion
-
-    # Install packages
     install:
       allow-erasing: true
       packages:
@@ -72,15 +70,34 @@ modules:
       # Flathub
       - scope: user
         install:
+          # GNOME
           - com.mattjakeman.ExtensionManager
+
+          # Development
           - dev.zed.Zed
           - com.usebruno.Bruno
+
+          # Communication
           - org.telegram.desktop
           - com.discordapp.Discord
+
+          # Multimedia
           - com.stremio.Stremio
+
+          # VPN
           - com.protonvpn.www
+
+          # Download managers
           - io.github.giantpinkrobots.varia
           - org.qbittorrent.qBittorrent
+
+          # MangoHud
+          - org.freedesktop.Platform.VulkanLayer.MangoHud//26.08
+          - org.freedesktop.Platform.VulkanLayer.MangoHud//25.08
+
+          # Gamescope
+          - org.freedesktop.Platform.VulkanLayer.gamescope//26.08
+          - org.freedesktop.Platform.VulkanLayer.gamescope//25.08
 
       # TablePro
       - scope: user

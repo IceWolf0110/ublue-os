@@ -70,6 +70,7 @@ modules:
         - tar
         - unrar
         - 7zip
+        - openssl3-libs
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

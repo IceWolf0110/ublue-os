@@ -72,6 +72,10 @@ modules:
         - 7zip
         - openssl3-libs
 
+        #gaming
+        - mangohud
+        - gamescope
+
   # User-scoped Flatpak applications
   - type: default-flatpaks
     configurations:

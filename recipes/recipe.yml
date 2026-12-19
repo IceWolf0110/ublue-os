@@ -70,7 +70,7 @@ modules:
         - gnome-control-center
         - gnome-system-monitor
         - gnome-text-editor
-        - ghostty
+        - ptyxis
 
         # Applications
         - firefox

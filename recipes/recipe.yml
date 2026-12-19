@@ -40,7 +40,6 @@ modules:
       packages:
         - akmod-nvidia
         - nvidia-settings
-        - waydroid-nvidia
         - ffmpeg
 
   # Additional system packages

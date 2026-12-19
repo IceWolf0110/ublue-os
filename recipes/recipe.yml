@@ -38,9 +38,8 @@ modules:
       allow-erasing: true
       install-weak-deps: false
       packages:
-        - akmod-nvidia-open
+        - nvidia-driver
         - nvidia-settings
-        - ffmpeg
 
   # Additional system packages
   - type: dnf

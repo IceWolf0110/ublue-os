@@ -38,7 +38,7 @@ modules:
       allow-erasing: true
       install-weak-deps: false
       packages:
-        - nvidia-kmod-common
+        - akmod-nvidia
         - nvidia-settings
         - waydroid-nvidia
         - ffmpeg

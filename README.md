@@ -13,7 +13,7 @@ To rebase an existing atomic Fedora installation to the latest build:
 
 - First rebase to the unsigned image, to get the proper signing keys and policies installed:
   ```
-  bootc switch ghcr.io/icewolf0110/ublue-os:latest
+  rpm-ostree rebase ostree-unverified-registry:ghcr.io/icewolf0110/ublue-os:latest
   ```
 - Reboot to complete the rebase:
   ```
@@ -21,7 +21,7 @@ To rebase an existing atomic Fedora installation to the latest build:
   ```
 - Then rebase to the signed image, like so:
   ```
-  bootc switch --enforce-container-sigpolicy ghcr.io/icewolf0110/ublue-os:latest
+  rpm-ostree rebase ostree-image-signed:docker://ghcr.io/icewolf0110/ublue-os:latest
   ```
 - Reboot again to complete the installation
   ```

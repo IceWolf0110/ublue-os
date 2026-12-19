@@ -18,7 +18,19 @@ modules:
     snippets:
       - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
 
-  # RPM Fusion + additional system packages
+  # Terra repository and Extras
+  - type: dnf
+    repos:
+      files:
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
+    install:
+      install-weak-deps: false
+      packages:
+        - terra-release
+        - terra-gpg-keys
+        - terra-release-extras
+
+  # RPM Fusion + additional system packages (DNF5)
   - type: dnf
     repos:
       nonfree: rpmfusion
@@ -64,18 +76,13 @@ modules:
         - firefox
         - flatpak
         - xdg-terminal-exec
+        - waydroid-nvidia
 
         # Archive utilities
         - unzip
         - tar
         - unrar
         - 7zip
-        - openssl3-libs
-
-        #gaming
-        - mangohud
-        - gamescope
-        - waydroid
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

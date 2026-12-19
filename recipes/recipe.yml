@@ -18,7 +18,7 @@ modules:
     snippets:
       - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
 
-  # Terra repositories
+  # Terra repository and Extras
   - type: dnf
     repos:
       files:
@@ -29,24 +29,17 @@ modules:
         - terra-release
         - terra-gpg-keys
         - terra-release-extras
-        - terra-release-nvidia
-        - terra-release-multimedia
 
-  # NVIDIA, Waydroid and FFmpeg from Terra
+  # RPM Fusion + additional system packages (DNF5)
   - type: dnf
+    repos:
+      nonfree: rpmfusion
     install:
       allow-erasing: true
       install-weak-deps: false
       packages:
-        - nvidia-driver
-        - nvidia-settings
-
-  # Additional system packages
-  - type: dnf
-    install:
-      install-weak-deps: false
-      packages:
         # Multimedia
+        - ffmpeg
         - fastfetch
 
         # Audio
@@ -79,18 +72,11 @@ modules:
         - gnome-text-editor
         - ptyxis
 
-        # GNOME Shell extensions
-        - gnome-shell-extension-blur-my-shell
-        - gnome-shell-extension-dash-to-dock
-        - gnome-shell-extension-light-style
-        - gnome-shell-extension-system-monitor
-        - gnome-shell-extension-tiling-assistant
-        - gnome-shell-extension-user-theme
-
         # Applications
         - firefox
         - flatpak
         - xdg-terminal-exec
+        - waydroid-nvidia
 
         # Archive utilities
         - unzip

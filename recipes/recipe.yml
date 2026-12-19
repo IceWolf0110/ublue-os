@@ -32,27 +32,16 @@ modules:
         - terra-release-nvidia
         - terra-release-multimedia
 
-  # Terra NVIDIA, Extras and Multimedia packages
+  # NVIDIA, Waydroid and FFmpeg from Terra
   - type: dnf
     install:
       allow-erasing: true
       install-weak-deps: false
       packages:
-        # NVIDIA driver from Terra NVIDIA
-        - repo: terra-nvidia
-          packages:
-            - nvidia-kmod-common
-            - nvidia-settings
-
-        # Waydroid NVIDIA from Terra Extras
-        - repo: terra-extras
-          packages:
-            - waydroid-nvidia
-
-        # Full FFmpeg from Terra Multimedia
-        - repo: terra-multimedia
-          packages:
-            - ffmpeg
+        - nvidia-kmod-common
+        - nvidia-settings
+        - waydroid-nvidia
+        - ffmpeg
 
   # Additional system packages
   - type: dnf

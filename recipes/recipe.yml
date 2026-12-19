@@ -75,6 +75,7 @@ modules:
         #gaming
         - mangohud
         - gamescope
+        - waydroid
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

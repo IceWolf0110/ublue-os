@@ -32,7 +32,7 @@ modules:
 
         # NVIDIA open kernel modules
         - nvidia-driver
-        - akmod-nvidia
+        - dkms-nvidia
         - nvidia-settings
 
         # Audio

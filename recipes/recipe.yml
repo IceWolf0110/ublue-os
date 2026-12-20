@@ -68,7 +68,7 @@ modules:
 
         # Nodejs
         - nodejs26
-        - notejs26-full-i18n
+        - nodejs26-full-i18n
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

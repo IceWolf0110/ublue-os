@@ -19,7 +19,8 @@ concurrency:
 jobs:
   bluebuild:
     name: Build Custom Image
-    runs-on: ubuntu-latest
+    runs-on:
+      labels: rhel-10-bluebuild
 
     permissions:
       contents: read

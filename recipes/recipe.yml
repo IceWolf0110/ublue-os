@@ -33,7 +33,7 @@ modules:
   # RPM Fusion + additional system packages (DNF5)
   - type: dnf
     repos:
-      nonfree: rpmfusion
+      nonfree: negativo17
     install:
       allow-erasing: true
       install-weak-deps: false
@@ -76,6 +76,9 @@ modules:
         - firefox
         - flatpak
         - xdg-terminal-exec
+        - nvidia-driver 
+        - akmod-nvidia
+        - nvidia-settings
         - waydroid-nvidia
 
         # Archive utilities

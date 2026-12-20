@@ -16,7 +16,7 @@ modules:
   # System packages
   - type: dnf
     repos:
-      nonfree: negativo17
+      nonfree: rpmfusion
     install:
       allow-erasing: true
       install-weak-deps: false
@@ -109,5 +109,10 @@ modules:
           title: TablePro
         install:
           - app.tablepro.TablePro
+
+  # Upgrade system packages after installation
+  - type: script
+    snippets:
+      - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
 
   - type: signing

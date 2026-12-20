@@ -18,18 +18,14 @@ modules:
     snippets:
       - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
 
-  # RPM Fusion + additional system packages
+  # System packages
   - type: dnf
     repos:
-      nonfree: rpmfusion
+      nonfree: negativo17
     install:
       allow-erasing: true
       install-weak-deps: false
       packages:
-        # Nvidia driver
-        - akmod-nvidia
-        - nvidia-settings
-        
         # Multimedia
         - ffmpeg
         - fastfetch
@@ -74,7 +70,10 @@ modules:
         - tar
         - unrar
         - 7zip
-        - openssl3-libs
+
+  # NVIDIA open kernel modules
+  - type: akmods
+    nvidia-driver: nvidia-open
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

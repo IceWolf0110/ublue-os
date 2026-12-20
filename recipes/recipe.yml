@@ -18,27 +18,21 @@ modules:
     snippets:
       - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
 
-  # Install FFmpeg separately before other system packages
+  # RPM Fusion + additional system packages
   - type: dnf
     repos:
-      nonfree: negativo17
-      cleanup: false
+      nonfree: rpmfusion
     install:
       allow-erasing: true
       install-weak-deps: false
       packages:
-        - ffmpeg
-
-  # Install remaining system packages
-  - type: dnf
-    install:
-      allow-erasing: true
-      install-weak-deps: false
-      packages:
-        # NVIDIA open kernel modules
-        - nvidia-driver
+        # Nvidia driver
         - akmod-nvidia
         - nvidia-settings
+        
+        # Multimedia
+        - ffmpeg
+        - fastfetch
 
         # Audio
         - pipewire-pulseaudio
@@ -80,9 +74,7 @@ modules:
         - tar
         - unrar
         - 7zip
-
-        # Utilities
-        - fastfetch
+        - openssl3-libs
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

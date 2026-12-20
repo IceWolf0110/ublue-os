@@ -70,6 +70,10 @@ modules:
         - nodejs26
         - nodejs26-full-i18n
 
+        # Openssl
+        - openssl
+        - openssl3-libs
+
   # User-scoped Flatpak applications
   - type: default-flatpaks
     configurations:

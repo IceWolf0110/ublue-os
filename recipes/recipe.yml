@@ -59,6 +59,8 @@ modules:
         - firefox
         - flatpak
         - xdg-terminal-exec
+        - mangohud
+        - gamescope
 
         # Archive utilities
         - unzip

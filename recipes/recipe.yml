@@ -18,21 +18,26 @@ modules:
     snippets:
       - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
 
-  # negativo17 + additional system packages (DNF5)
+  # Install FFmpeg separately before other system packages
   - type: dnf
     repos:
       nonfree: negativo17
+      cleanup: false
     install:
       allow-erasing: true
       install-weak-deps: false
       packages:
-        # Multimedia
         - ffmpeg
-        - fastfetch
 
+  # Install remaining system packages
+  - type: dnf
+    install:
+      allow-erasing: true
+      install-weak-deps: false
+      packages:
         # NVIDIA open kernel modules
         - nvidia-driver
-        - dkms-nvidia
+        - akmod-nvidia
         - nvidia-settings
 
         # Audio
@@ -75,6 +80,9 @@ modules:
         - tar
         - unrar
         - 7zip
+
+        # Utilities
+        - fastfetch
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

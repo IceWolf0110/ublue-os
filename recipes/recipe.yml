@@ -66,6 +66,10 @@ modules:
         - unrar
         - 7zip
 
+        # Nodejs
+        - nodejs
+        - nodejs-full-i18n
+
   # User-scoped Flatpak applications
   - type: default-flatpaks
     configurations:

@@ -13,11 +13,6 @@ modules:
       - source: system
         destination: /
 
-  # Update Fedora Atomic base packages first
-  - type: script
-    snippets:
-      - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
-
   # System packages
   - type: dnf
     repos:

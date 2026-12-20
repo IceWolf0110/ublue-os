@@ -30,6 +30,11 @@ modules:
         - ffmpeg
         - fastfetch
 
+        # NVIDIA open kernel modules
+        - nvidia-driver
+        - akmod-nvidia
+        - nvidia-settings
+
         # Audio
         - pipewire-pulseaudio
         - pipewire-jack-audio-connection-kit

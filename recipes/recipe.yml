@@ -101,7 +101,6 @@ modules:
 
           # Download managers
           - io.github.giantpinkrobots.varia
-          - org.qbittorrent.qBittorrent
 
           # MangoHud
           - org.freedesktop.Platform.VulkanLayer.MangoHud//26.08

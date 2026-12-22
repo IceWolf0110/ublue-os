@@ -75,6 +75,15 @@ modules:
         - openssl
         - openssl3-libs
 
+  # Upgrade system packages after installation
+  - type: script
+    snippets:
+      - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
+
+  # NVIDIA open kernel module
+  - type: akmods
+    nvidia-driver: nvidia-open
+
   # User-scoped Flatpak applications
   - type: default-flatpaks
     configurations:
@@ -117,10 +126,5 @@ modules:
           title: TablePro
         install:
           - app.tablepro.TablePro
-
-  # Upgrade system packages after installation
-  - type: script
-    snippets:
-      - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
 
   - type: signing

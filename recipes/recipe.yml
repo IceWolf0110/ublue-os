@@ -21,7 +21,7 @@ modules:
   # System packages
   - type: dnf
     repos:
-      nonfree: rppmfusion
+      nonfree: rpmfusion
     install:
       allow-erasing: true
       install-weak-deps: false
@@ -72,11 +72,11 @@ modules:
         - unrar
         - 7zip
 
-        # Nodejs
+        # Node.js
         - nodejs26
         - nodejs26-full-i18n
 
-        # Openssl
+        # OpenSSL
         - openssl
         - openssl3-libs
 

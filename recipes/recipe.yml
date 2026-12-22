@@ -18,13 +18,10 @@ modules:
     snippets:
       - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
 
-  # RPM Fusion Free and Nonfree repositories
-  - type: bling
-    install:
-      - rpmfusion
-
   # System packages
   - type: dnf
+    repos:
+      nonfree: rpmfusion
     install:
       allow-erasing: true
       install-weak-deps: false
@@ -82,10 +79,6 @@ modules:
         # OpenSSL
         - openssl
         - openssl3-libs
-
-        # NVIDIA (RPM Fusion Nonfree)
-        - akmod-nvidia
-        - nvidia-settings
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

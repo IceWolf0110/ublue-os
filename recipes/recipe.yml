@@ -13,10 +13,15 @@ modules:
       - source: system
         destination: /
 
+  # Upgrade system packages after installation
+  - type: script
+    snippets:
+      - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
+
   # System packages
   - type: dnf
     repos:
-      nonfree: negativo17
+      nonfree: rppmfusion
     install:
       allow-erasing: true
       install-weak-deps: false
@@ -75,14 +80,9 @@ modules:
         - openssl
         - openssl3-libs
 
-  # Upgrade system packages after installation
-  - type: script
-    snippets:
-      - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
-
-  # NVIDIA open kernel module
-  - type: akmods
-    nvidia-driver: nvidia-open
+        # NVIDIA (RPM Fusion)
+        - akmod-nvidia
+        - nvidia-settings
 
   # User-scoped Flatpak applications
   - type: default-flatpaks

@@ -21,6 +21,7 @@ modules:
   # System packages
   - type: dnf
     repos:
+      free: rpmfusion
       nonfree: rpmfusion
     install:
       allow-erasing: true

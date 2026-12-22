@@ -16,7 +16,7 @@ modules:
   # System packages
   - type: dnf
     repos:
-      nonfree: rpmfusion
+      nonfree: negativo17
     install:
       allow-erasing: true
       install-weak-deps: false

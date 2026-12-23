@@ -13,11 +13,6 @@ modules:
       - source: system
         destination: /
 
-  # Upgrade system packages after installation
-  - type: script
-    snippets:
-      - dnf5 --setopt=install_weak_deps=False upgrade --refresh --assumeyes
-
   # Negativo17 repositories
   - type: dnf
     repos:

@@ -10,7 +10,7 @@ image-version: "45"
 modules:
   - type: files
     files:
-      - source: system
+      - source: system 
         destination: /
 
   # Negativo17 repositories

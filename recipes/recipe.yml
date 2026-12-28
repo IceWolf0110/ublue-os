@@ -1,4 +1,3 @@
-
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 name: ublue-os
@@ -10,7 +9,7 @@ image-version: "45"
 modules:
   - type: files
     files:
-      - source: system 
+      - source: system
         destination: /
 
   # Negativo17 repositories
@@ -75,6 +74,25 @@ modules:
         - openssl
         - openssl3-libs
 
+  # Terra repository configuration
+  - type: dnf
+    repos:
+      files:
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
+    install:
+      install-weak-deps: false
+      packages:
+        - terra-release
+        - terra-release-extras
+
+  # NVIDIA-accelerated Waydroid
+  - type: dnf
+    install:
+      allow-erasing: true
+      install-weak-deps: false
+      packages:
+        - waydroid-nvidia
+
   # User-scoped Flatpak applications
   - type: default-flatpaks
     configurations:
@@ -91,6 +109,7 @@ modules:
           # Communication
           - org.telegram.desktop
           - com.discordapp.Discord
+          - app.fluxer.Fluxer
 
           # Multimedia
           - com.stremio.Stremio
@@ -100,14 +119,6 @@ modules:
 
           # Download managers
           - io.github.giantpinkrobots.varia
-
-          # MangoHud
-          - org.freedesktop.Platform.VulkanLayer.MangoHud//26.08
-          - org.freedesktop.Platform.VulkanLayer.MangoHud//25.08
-
-          # Gamescope
-          - org.freedesktop.Platform.VulkanLayer.gamescope//26.08
-          - org.freedesktop.Platform.VulkanLayer.gamescope//25.08
 
       # TablePro
       - scope: user

@@ -74,25 +74,6 @@ modules:
         - openssl
         - openssl3-libs
 
-  # Terra repository configuration
-  - type: dnf
-    repos:
-      files:
-        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
-    install:
-      install-weak-deps: false
-      packages:
-        - terra-release
-        - terra-release-extras
-
-  # NVIDIA-accelerated Waydroid
-  - type: dnf
-    install:
-      allow-erasing: true
-      install-weak-deps: false
-      packages:
-        - waydroid-nvidia
-
   # User-scoped Flatpak applications
   - type: default-flatpaks
     configurations:

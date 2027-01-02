@@ -12,6 +12,14 @@ modules:
       - source: system
         destination: /
 
+  # Update base image and configure NTSYNC
+  - type: script
+    no-cache: true
+    snippets:
+      - dnf5 upgrade --refresh --assumeyes
+      - mkdir -p /etc/modules-load.d
+      - printf '%s\n' ntsync > /etc/modules-load.d/ntsync.conf
+
   # Negativo17 repositories
   - type: dnf
     repos:
@@ -20,6 +28,17 @@ modules:
       allow-erasing: true
       install-weak-deps: false
       packages:
+        # GNOME desktop
+        - gnome-shell
+        - gnome-tweaks
+        - file-roller
+        - nautilus
+        - gnome-software
+        - gnome-control-center
+        - gnome-system-monitor
+        - gnome-text-editor
+        - ptyxis
+      
         # Multimedia
         - ffmpeg
         - fastfetch
@@ -42,17 +61,6 @@ modules:
 
         # Power management
         - power-profiles-daemon
-
-        # GNOME desktop
-        - gnome-shell
-        - gnome-tweaks
-        - file-roller
-        - nautilus
-        - gnome-software
-        - gnome-control-center
-        - gnome-system-monitor
-        - gnome-text-editor
-        - ptyxis
 
         # Applications
         - firefox
